@@ -1,0 +1,10 @@
+﻿build/
+build-test/
+.vs/
+*.user
+*.log
+snapshots/
+FHSampler.vst3.zip
+shots/
+build-demucs/
+shots/

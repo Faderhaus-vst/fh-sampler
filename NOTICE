@@ -1,0 +1,27 @@
+FH Sampler - Faderhaus
+Lizenzhinweise zu Code und Daten Dritter / Third-party notices
+
+demucs.cpp (libs/demucs.cpp, C++-Umsetzung von Demucs v4) - MIT License, Copyright (c) 2023 Sevag H
+    https://github.com/sevagh/demucs.cpp  (voller Text: libs/demucs.cpp/LICENSE)
+
+Demucs (Hybrid Transformer Demucs, Modellaufbau) - MIT License, Copyright (c) Meta Platforms, Inc. and affiliates
+    https://github.com/facebookresearch/demucs
+
+KI-Modell "htdemucs" (4 Stems, f16, Format von demucs.cpp) - wird NICHT mit dem Plugin ausgeliefert, sondern beim ersten
+    Benutzen der KI-Trennung geladen von
+    https://huggingface.co/datasets/Retrobear/demucs.cpp (Revision 8f58ac0491bbea657275bcd3e38af1ab3a27bfc9,
+    ggml-model-htdemucs-4s-f16.bin, 83 994 361 Bytes,
+    SHA-256 72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064)
+    Die Gewichte stammen aus Demucs (Meta). Für die Gewichte ist keine eigene Lizenz veröffentlicht; das Demucs-Repository
+    steht unter MIT. Trainiert auf MusDB und 800 weiteren Songs (laut Demucs-README).
+
+Eigen (libs/demucs.cpp/vendor/eigen, nur Header) - Mozilla Public License 2.0 (unverändert verwendet)
+    https://eigen.tuxfamily.org  (Texte: libs/demucs.cpp/vendor/eigen/COPYING.*)
+
+Signalsmith Stretch und Signalsmith Linear (libs/signalsmith-*) - MIT License, Copyright (c) Signalsmith Audio
+    https://github.com/Signalsmith-Audio
+
+Klassische Stem-Trennung (Source/Stems) - eigener Code aus FH Rebalance.
+Tonart-Erkennung (Source/KeyAnalyzer.*) - eigener Code aus FH Key Finder.
+
+JUCE - https://juce.com (AGPLv3 / kommerziell)
