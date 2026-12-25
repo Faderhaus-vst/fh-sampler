@@ -31,7 +31,7 @@ namespace fhs
         {
             if (cancel.load())
                 return {};
-            const int n = (int) juce::jmin<juce::int64> (block, total - pos);
+            const int n = (int) std::min<juce::int64> (block, total - pos);
             in.clear();
             const int avail = (int) juce::jlimit<juce::int64> (0, n, len - pos);
             for (int c = 0; c < 2 && avail > 0; ++c)
@@ -122,7 +122,7 @@ namespace fhs
         mix->sampleRate = src.sampleRate;
         mix->path = src.path;
         mix->name = src.name;
-        const auto len = juce::jmin<juce::int64> (src.length(), st.length);
+        const auto len = std::min<juce::int64> (src.length(), st.length);
         mix->audio.setSize (2, (int) src.length());
         mix->audio.clear();
         const bool v = mask & stemVoice, m = mask & stemMelody, b = mask & stemBass, d = mask & stemDrums;

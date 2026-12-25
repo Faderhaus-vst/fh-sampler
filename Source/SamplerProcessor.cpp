@@ -812,14 +812,14 @@ namespace fhs
     void SamplerProcessor::setPadStart (int i, int64 s)
     {
         auto p = getPad (i);
-        p.start = jlimit<int64> (0, jmax<int64> (0, p.end - 16), s);
+        p.start = jlimit<int64> (0, std::max<int64> (0, p.end - 16), s);
         setPad (i, p);
     }
 
     void SamplerProcessor::setPadEnd (int i, int64 e)
     {
         auto p = getPad (i);
-        p.end = jmax<int64> (p.start + 16, e);
+        p.end = std::max<int64> (p.start + 16, e);
         setPad (i, p);
     }
 
@@ -981,7 +981,7 @@ namespace fhs
         double startPos = 0.0;
         if (through)
         {
-            const auto len = (double) jmax<int64> (1, buf->spec.end - buf->spec.start);
+            const auto len = (double) std::max<int64> (1, buf->spec.end - buf->spec.start);
             startPos = (double) jlimit<int64> (0, buf->spec.end, live[(size_t) pad].start.load()) * buf->samples().getNumSamples() / len;
         }
 

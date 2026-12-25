@@ -34,8 +34,11 @@ target_include_directories(fh_demucs PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/demucs.cpp/vendor/eigen)
 target_compile_features(fh_demucs PRIVATE cxx_std_17)
 target_compile_definitions(fh_demucs PRIVATE NDEBUG EIGEN_DONT_PARALLELIZE)
+set_target_properties(fh_demucs PROPERTIES POSITION_INDEPENDENT_CODE ON)   # Linux: wird in das Plugin (.so) gelinkt
 if(MSVC)
     target_compile_options(fh_demucs PRIVATE /O2 /Ob2 /arch:AVX2 /bigobj /utf-8 /W0 /EHsc)
+else()
+    target_compile_options(fh_demucs PRIVATE -O2 -mavx2 -mfma -w)
 endif()
 
 pb_add_plugin(PbSampler

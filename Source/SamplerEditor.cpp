@@ -655,7 +655,7 @@ namespace fhs
                 cacheHold = mix;
             }
             g.drawImageAt (cache, 0, 0);
-            const double len = (double) jmax<int64> (1, an->length);
+            const double len = (double) std::max<int64> (1, an->length);
             for (int i = 0; i < proc.numPads(); ++i)
             {
                 const auto& p = proc.getPad (i);
@@ -961,7 +961,7 @@ namespace fhs
             const double s = sampleAt (e.position.x);
             const auto len = (int64) owner.fileLength();
             if (dragging == Drag::start)
-                proc.setPadStart (dragPad, dragTarget (s, snap, proc.getGrid(), 0, jmax<int64> (0, p.end - 16)));
+                proc.setPadStart (dragPad, dragTarget (s, snap, proc.getGrid(), 0, std::max<int64> (0, p.end - 16)));
             else
                 proc.setPadEnd (dragPad, dragTarget (s, snap, proc.getGrid(), p.start + 16, len));
             owner.refresh();

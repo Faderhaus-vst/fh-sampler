@@ -142,7 +142,7 @@ namespace fhs
         bool keepTempo = true;                // an: Stretch (Tonhöhe und Tempo getrennt); aus: Varispeed
         int note = -1;                        // eigene MIDI-Note (Rechtsklick); -1 = Note des Platzes (36 + Platz)
 
-        juce::int64 length() const            { return juce::jmax<juce::int64> (0, end - start); }
+        juce::int64 length() const            { return std::max<juce::int64> (0, end - start); }
     };
 
     /** Filter-Knopf -> Grenzfrequenz (Hz). lowpass = true links der Mitte. */

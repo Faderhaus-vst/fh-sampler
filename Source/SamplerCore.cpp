@@ -122,7 +122,7 @@ namespace fhs
             error = "error.empty";
             return {};
         }
-        const auto len = (int) juce::jmin<juce::int64> (reader->lengthInSamples, (juce::int64) (maxFileSeconds * reader->sampleRate));
+        const auto len = (int) std::min<juce::int64> (reader->lengthInSamples, (juce::int64) (maxFileSeconds * reader->sampleRate));
         auto src = std::make_shared<Source>();
         src->sampleRate = reader->sampleRate;
         src->path = file.getFullPathName();
